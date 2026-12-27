@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La compra</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1B6B4C" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F3D2C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La compra">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<script>
+// En iPhone no se pone manifest: así el icono de inicio guarda el enlace completo, con la clave de la lista.
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+  var m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);
+}
+</script>
+<style>
+:root{--toldo:#1B6B4C;--toldo2:#F4F8F2;--fondo:#EEF3EC;--papel:#fff;--tinta:#17251E;--suave:#5A6B61;--linea:#D9E2D8;--accion:#1B6B4C;--sobre:#fff;--chip:#DFEADD;--mal:#B3341F;--h:100dvh;--y:0px;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--toldo:#0F3D2C;--toldo2:#CFE0D3;--fondo:#101713;--papel:#1A231E;--tinta:#E9F1EA;--suave:#9DB0A4;--linea:#2B3830;--accion:#6CCB9D;--sobre:#0C2018;--chip:#24332B;--mal:#FF9C88}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fondo);color:var(--tinta);font:17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accion);outline-offset:-3px}
+#app{position:fixed;left:0;right:0;top:var(--y);height:var(--h);max-width:640px;margin:auto;display:flex;flex-direction:column}
+header{background:var(--toldo);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 8px 10px 20px;display:flex;align-items:center;gap:8px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.15}
+#estado{font-size:14px;opacity:.9}
+header>div{flex:1;min-width:0}
+.ico{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toldo{height:16px;flex:none;background:radial-gradient(circle at 16px 0,var(--toldo) 15.5px,transparent 16px) 0 0/64px 16px repeat-x,radial-gradient(circle at 48px 0,var(--toldo2) 15.5px,transparent 16px) 0 0/64px 16px repeat-x}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 20px}
+h2{font-size:14px;font-weight:700;color:var(--suave);margin:16px 8px 6px}
+ul{list-style:none;margin:0;padding:0;background:var(--papel);border-radius:14px;overflow:hidden}
+li{display:flex;align-items:stretch;border-top:1px solid var(--linea)}
+li:first-child{border-top:0}
+.fila{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;padding:10px 0 10px 14px;min-height:56px}
+.fila span{min-width:0;overflow-wrap:anywhere}
+.fila small{display:block;color:var(--suave);font-size:14px}
+.caja{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--suave);display:grid;place-items:center}
+.caja svg{width:18px;height:18px;fill:none;stroke:var(--sobre);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+[aria-checked=true] .caja{background:var(--accion);border-color:var(--accion)}
+[aria-checked=true] .caja svg{opacity:1}
+[aria-checked=true] b{text-decoration:line-through;color:var(--suave)}
+b{font-weight:550}
+.mas{color:var(--suave);height:auto}
+.hechos{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.hechos button{min-height:44px;padding:0 8px;font-weight:650;font-size:15px;color:var(--suave)}
+.hechos .vaciar{color:var(--accion)}
+.vacio{text-align:center;padding:15vh 24px 0;color:var(--suave)}
+.vacio strong{display:block;color:var(--tinta);font-size:21px;margin-bottom:6px}
+footer{background:var(--papel);border-top:1px solid var(--linea);padding:8px 0 calc(env(safe-area-inset-bottom) + 10px)}
+.tecla footer{padding-bottom:10px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;background:var(--chip);border-radius:22px;min-height:44px;padding:0 16px;font-size:16px;white-space:nowrap}
+#nuevo{display:flex;gap:8px;padding:0 12px}
+input,select{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--linea);background:var(--fondo);padding:0 16px;font-size:17px;outline-offset:0}
+input::placeholder{color:var(--suave);opacity:1}
+.pri{background:var(--accion);color:var(--sobre);border-radius:14px;min-height:52px;padding:0 18px;font-weight:700}
+#nuevo .pri{width:56px;flex:none;padding:0;display:grid;place-items:center}
+#aviso{position:absolute;left:12px;right:12px;bottom:calc(100% + 10px);background:var(--tinta);color:var(--fondo);border-radius:14px;display:flex;align-items:center;min-height:50px;padding:0 6px 0 16px}
+#aviso span{flex:1;padding:10px 0}
+#aviso button{font-weight:750;min-height:44px;padding:0 12px}
+.pie{position:relative}
+dialog{border:0;padding:20px 20px calc(env(safe-area-inset-bottom) + 20px);margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;overflow:auto;background:var(--papel);color:var(--tinta);border-radius:22px 22px 0 0}
+dialog::backdrop{background:#0008}
+dialog h3{margin:0 0 14px;font-size:20px}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:14px}
+label input,label select{margin-top:5px;font-weight:400}
+.acc{display:flex;gap:10px;margin-top:6px}
+.acc .pri{flex:1}
+.sec{min-height:52px;padding:0 16px;border-radius:14px;font-weight:650;border:1.5px solid var(--linea)}
+.mal{color:var(--mal)}
+.nota{font-size:15px;color:var(--suave);margin:0 0 16px}
+.err{color:var(--mal);font-size:15px;margin:-6px 0 12px}
+#puerta{padding:12vh 24px 0;overflow:auto;height:100%;max-width:480px;margin:auto}
+#puerta h1{font-size:30px;margin-bottom:10px}
+#puerta .pri{width:100%}
+@media(prefers-reduced-motion:no-preference){.caja,.caja svg{transition:.15s}#aviso{animation:s .18s ease-out}@keyframes s{from{transform:translateY(8px);opacity:0}}}
+</style>
+</head>
+<body>
+<div id="app" hidden>
+  <header>
+    <div><h1>La compra</h1><div id="estado" role="status"></div></div>
+    <button class="ico" id="bAjustes" aria-label="Compartir y ajustes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M19 8v6M16 11h6"/></svg></button>
+  </header>
+  <div class="toldo"></div>
+  <main id="lista"></main>
+  <div class="pie">
+    <div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
+    <footer>
+      <div id="chips" aria-label="Sugerencias"></div>
+      <form id="nuevo">
+        <input id="texto" aria-label="Qué falta" placeholder="Leche, huevos, 2 kg patatas" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="400">
+        <button class="pri" aria-label="Añadir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </form>
+    </footer>
+  </div>
+</div>
+
+<form id="puerta" hidden>
+  <h1 id="pTit">La compra</h1>
+  <p class="nota" id="pTxt"></p>
+  <label id="pEnl">Enlace de la lista<input id="pClave" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label>Tu nombre<input id="pNombre" maxlength="20" autocomplete="given-name"></label>
+  <p class="err" id="pErr" role="alert" hidden></p>
+  <button class="pri">Entrar</button>
+</form>
+
+<dialog id="dEditar"><form method="dialog">
+  <h3>Editar</h3>
+  <label>Producto<input id="eNombre" maxlength="80" required></label>
+  <label>Cantidad o nota<input id="eNota" maxlength="120" placeholder="2 packs, sin lactosa"></label>
+  <label>Sección<select id="eSeccion"></select></label>
+  <div class="acc"><button type="button" class="sec mal" id="eBorrar">Eliminar</button><button class="pri" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dAjustes"><form method="dialog">
+  <h3>Compartir la lista</h3>
+  <p class="nota">Quien tenga este enlace puede ver y cambiar la lista. Pásalo solo a quien quieras.</p>
+  <button type="button" class="pri" id="aCompartir" style="width:100%;margin-bottom:22px">Enviar el enlace</button>
+  <label>Tu nombre<input id="aNombre" maxlength="20"></label>
+  <p class="nota" id="aInstalar"></p>
+  <div class="acc"><button class="sec" value="ok" style="flex:1">Cerrar</button></div>
+</form></dialog>
+
+<script>
+'use strict';
+const API='https://qsxxpnypqupkaacdvtsf.supabase.co', KEY='sb_publishable_gX6xjvGqETd_6q3awv9w-w_m2wj1mh_';
+const $=s=>document.querySelector(s);
+const SEC=[['fruta','Fruta y verdura'],['carne','Carne y pescado'],['nevera','Nevera'],['pan','Panadería'],['despensa','Despensa'],['bebidas','Bebidas'],['congelados','Congelados'],['casa','Limpieza y casa'],['farmacia','Higiene y farmacia'],['otros','Otros']];
+const DIC={
+fruta:'Plátanos,Manzanas,Peras,Naranjas,Mandarinas,Limones,Lima,Fresas,Uvas,Kiwis,Melón,Sandía,Piña,Mango,Aguacate,Melocotones,Nectarinas,Cerezas,Ciruelas,Arándanos,Frambuesas,Tomates,Lechuga,Ensalada,Rúcula,Canónigos,Espinacas,Cebollas,Ajos,Patatas,Boniato,Zanahorias,Calabacín,Calabaza,Berenjena,Pimientos,Pepino,Brócoli,Coliflor,Col,Judías verdes,Champiñones,Setas,Puerros,Apio,Alcachofas,Espárragos,Perejil,Albahaca,Jengibre,Fruta,Verdura,Platan,Poma,Taronja,Llimona,Maduixes,Tomàquet,Enciam,Ceba,All,Pastanaga,Carbassó,Albergínia,Pebrot,Cogombre,Bolets,Raïm,Préssec',
+carne:'Pollo,Pechuga,Ternera,Carne,Carne picada,Cerdo,Lomo,Costillas,Hamburguesas,Salchichas,Conejo,Cordero,Butifarra,Pescado,Salmón,Merluza,Bacalao,Lubina,Dorada,Gambas,Mejillones,Calamares,Sepia,Pollastre,Vedella,Peix,Musclos',
+nevera:'Leche,Huevos,Yogures,Queso,Queso rallado,Mantequilla,Margarina,Nata,Kéfir,Jamón,Jamón york,Jamón serrano,Pavo,Fuet,Chorizo,Salchichón,Bacon,Embutido,Hummus,Guacamole,Tofu,Gazpacho,Mozzarella,Parmesano,Flan,Natillas,Batido,Llet,Ous,Iogurts,Formatge,Mantega,Pernil,Gall dindi,Pasta fresca,Masa de pizza,Hojaldre',
+pan:'Pan,Barra de pan,Pan de molde,Croissants,Magdalenas,Bollería,Tortitas,Pa,Pa de motlle',
+despensa:'Arroz,Pasta,Macarrones,Espaguetis,Fideos,Harina,Azúcar,Sal,Pimienta,Especias,Aceite,Aceite de oliva,Vinagre,Tomate frito,Tomate triturado,Atún,Lentejas,Garbanzos,Alubias,Maíz,Aceitunas,Mayonesa,Kétchup,Mostaza,Salsa,Salsa de soja,Caldo,Leche de coco,Leche condensada,Café,Té,Infusiones,Cacao,Cola cao,Cereales,Avena,Galletas,Chocolate,Miel,Mermelada,Nueces,Almendras,Frutos secos,Patatas fritas,Snacks,Pan rallado,Levadura,Quinoa,Cuscús,Conservas,Arròs,Farina,Sucre,Oli,Tonyina,Cafè,Llenties,Cigrons,Galetes,Xocolata,Mel',
+bebidas:'Agua,Agua con gas,Cerveza,Vino,Cava,Coca cola,Refrescos,Zumo,Tónica,Bebida de avena,Leche de avena,Leche de almendras,Kombucha,Vermut,Hielo,Aigua,Cervesa,Vi,Suc',
+congelados:'Congelados,Helado,Pizza,Croquetas,Guisantes,Gelat',
+casa:'Papel higiénico,Papel de cocina,Papel de horno,Papel de aluminio,Film,Servilletas,Detergente,Suavizante,Lavavajillas,Pastillas lavavajillas,Lejía,Limpiacristales,Friegasuelos,Limpiador,Fregona,Escoba,Estropajos,Bayetas,Bolsas de basura,Pilas,Bombillas,Velas,Insecticida,Ambientador,Comida gato,Comida perro,Pienso,Arena gato,Paper de vàter,Paper de cuina,Lleixiu,Detergent,Bosses d\'escombraries',
+farmacia:'Champú,Acondicionador,Gel de ducha,Jabón,Pasta de dientes,Cepillo de dientes,Hilo dental,Enjuague bucal,Desodorante,Crema,Crema solar,Crema de manos,Cuchillas,Espuma de afeitar,Compresas,Tampones,Pañuelos,Pañales,Toallitas,Algodón,Bastoncillos,Tiritas,Paracetamol,Ibuprofeno,Alcohol,Suero,Vitaminas,Xampú,Sabó,Pasta de dents'};
+const INI=['Leche','Huevos','Pan','Plátanos','Tomates','Agua','Café','Papel higiénico'];
+const sing=w=>w.length<4?w:/ces$/.test(w)?w.slice(0,-3)+'z':/[lrnzj]es$/.test(w)?w.slice(0,-2):/s$/.test(w)?w.slice(0,-1):w;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').map(sing).join(' ');
+const PROD=[];for(const s in DIC)for(const n of DIC[s].split(','))PROD.push({n,k:norm(n),s});
+const clave=s=>norm(s)||s.trim().toLowerCase();
+
+/* ---------- almacenamiento ---------- */
+const lee=(k,d)=>{try{const v=localStorage.getItem('compra.'+k);return v==null?d:JSON.parse(v)}catch{return d}};
+const pon=(k,v)=>{try{localStorage.setItem('compra.'+k,JSON.stringify(v))}catch{}};
+let CL=lee('clave',''),yo=lee('nombre',''),base=lee('base',{items:[],habituales:[],canal:''}),cola=lee('cola',[]);
+let verHechos=false,recien=new Map(),conectado=true,V;
+
+/* ---------- estado: lo del servidor + lo pendiente de enviar ---------- */
+function vista(){
+  const it=base.items.map(x=>({...x})),hab=base.habituales.map(x=>({...x}));
+  for(const o of cola){
+    const i=it.findIndex(x=>x.id===o.id),x=it[i];
+    if(o.op==='add'){if(!x)it.push({id:o.id,nombre:o.nombre,nota:o.nota||'',seccion:o.seccion,comprado:!!o.comprado,quien:o.quien||'',cambiado:o.t})}
+    else if(!x)continue;
+    else if(o.op==='del')it.splice(i,1);
+    else{
+      const antes=x.comprado;
+      for(const c of['nombre','nota','seccion','quien','comprado'])if(c in o)x[c]=o[c];
+      x.cambiado=o.t;
+      let h=hab.find(h=>h.clave===o.nk);
+      if(o.nk&&!h&&(o.cuenta||'seccion'in o)){h={clave:o.nk,nombre:x.nombre,seccion:x.seccion,veces:0};hab.push(h)}
+      if(h){if(o.cuenta&&!antes&&x.comprado){h.veces++;h.seccion=x.seccion}else if(o.descuenta&&antes&&!x.comprado)h.veces=Math.max(0,h.veces-1);else if('seccion'in o)h.seccion=x.seccion}
+    }
+  }
+  return{it,hab:hab.sort((a,b)=>b.veces-a.veces)};
+}
+function haz(...ops){const t=new Date().toISOString();cola.push(...ops.map(o=>({...o,t})));pon('cola',cola);pinta();sync()}
+
+let enCurso=false,otra=false,deUno=false,reint=0;
+async function sync(){
+  if(!CL)return;
+  if(enCurso){otra=true;return}
+  enCurso=true;otra=false;clearTimeout(reint);
+  const lote=cola.slice(0,deUno?1:200),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000),usada=CL;
+  try{
+    const r=await fetch(API+'/rest/v1/rpc/compra_sync',{method:'POST',signal:ctl.signal,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_clave:CL,p_ops:lote})});
+    const j=await r.json();
+    if(usada!==CL)return;
+    if(r.ok){
+      base=j;cola.splice(0,lote.length);pon('base',base);pon('cola',cola);conectado=true;deUno=false;
+      if(lote.length)emite();
+      escucha();
+      if(cola.length)otra=true;
+    }else if(/clave_invalida/.test(j.message||'')){CL='';pon('clave','');puerta('Ese enlace no corresponde a ninguna lista. Cópialo entero y vuelve a probar.')}
+    else if(r.status===400&&lote.length){if(deUno||lote.length===1){cola.shift();pon('cola',cola)}else deUno=true;otra=true}
+    else throw 0;
+  }catch{conectado=false;reint=setTimeout(sync,8000)}
+  finally{clearTimeout(tm);enCurso=false;pinta();if(otra)sync()}
+}
+
+/* ---------- avisos al momento entre móviles ---------- */
+let ws=null,wsOk=false,lat=0,esperaWs=0,nref=1,pide=0;
+const manda=(topic,event,payload)=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++nref),join_ref:'1'}))};
+let porAvisar=false;
+const emite=()=>{porAvisar=!wsOk;if(wsOk)manda('realtime:'+base.canal,'broadcast',{type:'broadcast',event:'cambio',payload:{}})};
+function escucha(){
+  if(ws||!base.canal||document.hidden)return;
+  const w=ws=new WebSocket(API.replace('https','wss')+'/realtime/v1/websocket?apikey='+KEY+'&vsn=1.0.0');
+  w.onopen=()=>{w.send(JSON.stringify({topic:'realtime:'+base.canal,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}},ref:'1',join_ref:'1'}));
+    lat=setInterval(()=>manda('phoenix','heartbeat',{}),25000)};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+    if(m.event==='phx_reply'&&m.ref==='1'){wsOk=m.payload.status==='ok';if(!wsOk)w.close();else{if(porAvisar)emite();sync()}}
+    else if(m.event==='broadcast'){clearTimeout(pide);pide=setTimeout(sync,60)}
+    else if(m.event==='phx_close'||m.event==='phx_error')w.close()};
+  w.onclose=()=>{if(ws!==w)return;clearInterval(lat);ws=null;wsOk=false;clearTimeout(esperaWs);esperaWs=setTimeout(escucha,5000)};
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ws){const w=ws;ws=null;wsOk=false;clearInterval(lat);w.close()}}else sync()});
+addEventListener('online',()=>sync());
+addEventListener('offline',()=>{conectado=false;pinta()});
+setInterval(()=>{if(!document.hidden&&CL)sync()},15000);
+
+/* ---------- añadir ---------- */
+function trocea(txt){
+  return txt.split(/\n|;|,(?!\d)/).map(s=>s.trim()).filter(Boolean).map(s=>{
+    let nota='',m;
+    if(m=s.match(/^(.+?)\s*\(([^)]*)\)$/)){s=m[1];nota=m[2].trim()}
+    if(m=s.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s+|(kg|kilos?|g|gr|l|litros?|ml|packs?|botes?|latas?|botellas?|bolsas?|cajas?|paquetes?)\s+)?(?:de\s+)?([^\d\s].*)$/i)){s=m[3];nota=[m[1]+(m[2]?' '+m[2]:''),nota].filter(Boolean).join(', ')}
+    else if(m=s.match(/^(.*\S)\s+x\s?(\d+)$/i)){s=m[1];nota=[m[2],nota].filter(Boolean).join(', ')}
+    return{nombre:(s[0].toUpperCase()+s.slice(1)).slice(0,80),nota:nota.slice(0,120)};
+  });
+}
+function seccionDe(n){
+  const k=clave(n),h=V.hab.find(h=>h.clave===k);if(h)return h.seccion;
+  if(/\bcongelad/.test(k))return'congelados';
+  const f=' '+k+' ';let mejor=null;
+  for(const p of PROD){const i=f.indexOf(' '+p.k+' ');if(i>=0&&(!mejor||i<mejor.i||i===mejor.i&&p.k.length>mejor.l))mejor={i,l:p.k.length,s:p.s}}
+  return mejor?mejor.s:'otros';
+}
+function anade(partes){
+  const ops=[],ya=[],vistos=new Set();
+  for(const p of partes){
+    const k=clave(p.nombre);if(vistos.has(k))continue;vistos.add(k);
+    const mismos=V.it.filter(x=>clave(x.nombre)===k),pend=mismos.find(x=>!x.comprado),hecho=mismos.find(x=>x.comprado);
+    if(pend){if(p.nota&&p.nota!==pend.nota)ops.push({op:'set',id:pend.id,nota:p.nota});else ya.push(pend.nombre)}
+    else if(hecho){quita(hecho.id);ops.push({op:'set',id:hecho.id,comprado:false,nota:p.nota,quien:yo})}
+    else ops.push({op:'add',id:crypto.randomUUID(),nombre:p.nombre,nota:p.nota,seccion:seccionDe(p.nombre),quien:yo});
+  }
+  if(ops.length)haz(...ops);
+  if(ya.length)avisa(ya.length>1?'Ya estaban: '+ya.join(', '):ya[0]+' ya estaba en la lista');
+}
+const quita=id=>{clearTimeout(recien.get(id));recien.delete(id)};
+function alterna(id){
+  const x=V.it.find(x=>x.id===id);if(!x)return;const nk=clave(x.nombre);
+  quita(id);
+  if(x.comprado)return haz({op:'set',id,comprado:false,descuenta:1,nk});
+  // Se queda un momento en su sitio para que la lista no salte bajo el dedo.
+  recien.set(id,setTimeout(()=>{recien.delete(id);pinta()},1200));
+  haz({op:'set',id,comprado:true,cuenta:1,nk});
+  avisa(x.nombre+' comprado',()=>{quita(id);haz({op:'set',id,comprado:false,descuenta:1,nk})});
+}
+const rehacer=xs=>haz(...xs.map(x=>({op:'add',id:x.id,nombre:x.nombre,nota:x.nota,seccion:x.seccion,comprado:x.comprado,quien:x.quien})));
+
+let tAviso=0;
+function avisa(t,des){
+  const a=$('#aviso'),b=a.querySelector('button');a.hidden=true;void a.offsetWidth;
+  a.querySelector('span').textContent=t;b.hidden=!des;b.onclick=()=>{a.hidden=true;des()};a.hidden=false;
+  clearTimeout(tAviso);tAviso=setTimeout(()=>a.hidden=true,des?5000:3000);
+}
+
+/* ---------- pantalla ---------- */
+const el=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k.includes('-')||k==='role'?e.setAttribute(k,p[k]):e[k]=p[k];e.append(...h);return e};
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',MAS='<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/></svg>';
+function fila(x){
+  const s=[x.nota,x.quien&&x.quien!==yo?x.quien:''].filter(Boolean).join(' · ');
+  const tx=el('span',{},el('b',{textContent:x.nombre}));if(s)tx.append(el('small',{textContent:s}));
+  const f=el('button',{className:'fila',role:'checkbox','aria-checked':String(x.comprado),'data-id':x.id},el('i',{className:'caja',innerHTML:CHECK}),tx);
+  return el('li',{},f,el('button',{className:'ico mas','aria-label':'Editar '+x.nombre,'data-ed':x.id,innerHTML:MAS}));
+}
+function pinta(){
+  V=vista();if($('#app').hidden)return;
+  const L=$('#lista'),y=L.scrollTop,foco=document.activeElement&&document.activeElement.dataset?{...document.activeElement.dataset}:{};
+  const pend=V.it.filter(x=>!x.comprado||recien.has(x.id)),hechos=V.it.filter(x=>x.comprado&&!recien.has(x.id)).sort((a,b)=>a.cambiado<b.cambiado?1:-1),out=[];
+  for(const[id,n]of SEC){const xs=pend.filter(x=>x.seccion===id||id==='otros'&&!SEC.some(s=>s[0]===x.seccion));if(xs.length)out.push(el('h2',{textContent:n}),el('ul',{},...xs.map(fila)))}
+  if(!pend.length)out.push(el('div',{className:'vacio'},el('strong',{textContent:hechos.length?'Todo comprado':'No falta nada'}),'Escribe abajo lo que haga falta. Puedes poner varias cosas separadas por comas.'));
+  if(hechos.length){
+    out.push(el('div',{className:'hechos'},el('button',{id:'bVer','data-foco':'ver','aria-expanded':String(verHechos),textContent:(verHechos?'Ocultar':'Ver')+' comprado ('+hechos.length+')'}),verHechos?el('button',{id:'bVaciar',className:'vaciar',textContent:'Vaciar'}):''));
+    if(verHechos)out.push(el('ul',{},...hechos.map(fila)));
+  }
+  L.replaceChildren(...out);L.scrollTop=y;
+  const q=foco.id?`[data-id="${foco.id}"]`:foco.ed?`[data-ed="${foco.ed}"]`:foco.foco?`[data-foco="${foco.foco}"]`:'';if(q){const e=L.querySelector(q);if(e)e.focus({preventScroll:true})}
+  const n=V.it.filter(x=>!x.comprado).length;
+  $('#estado').textContent=!conectado?(cola.length?'Sin conexión, se enviará al volver':'Sin conexión'):n?(n===1?'Falta 1 cosa':'Faltan '+n+' cosas'):'Lista al día';
+  chips();
+}
+function chips(){
+  const partes=$('#texto').value.split(/,(?!\d)/),q=norm(partes[partes.length-1].replace(/^\s*\d+\s*/,'')),en=new Set(V.it.filter(x=>!x.comprado).map(x=>clave(x.nombre)));
+  let c;const hab=V.hab.map(h=>({n:h.nombre,k:h.clave,v:h.veces}));
+  if(q){const casa=x=>(' '+x.k).includes(' '+q);c=[...hab.filter(casa),...PROD.filter(casa).sort((a,b)=>b.k.startsWith(q)-a.k.startsWith(q))]}
+  else c=[...hab.filter(h=>h.v>1),...INI.map(n=>({n,k:norm(n)}))];
+  const v=new Set();c=c.filter(x=>!en.has(x.k)&&!v.has(x.k)&&v.add(x.k)).slice(0,q?6:12);
+  const C=$('#chips'),s=c.map(x=>x.n).join('|');if(C.dataset.s===s)return;C.dataset.s=s;
+  C.replaceChildren(...c.map(x=>el('button',{type:'button',textContent:x.n,'data-n':x.n})));C.scrollLeft=0;C.hidden=!c.length;
+}
+$('#lista').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.id)alterna(b.dataset.id);
+  else if(b.dataset.ed)edita(b.dataset.ed);
+  else if(b.id==='bVer'){verHechos=!verHechos;pinta()}
+  else if(b.id==='bVaciar'){const xs=V.it.filter(x=>x.comprado);xs.forEach(x=>quita(x.id));haz(...xs.map(x=>({op:'del',id:x.id})));avisa('Comprado vaciado',()=>rehacer(xs))}
+};
+$('#texto').oninput=chips;
+$('#nuevo').onsubmit=e=>{e.preventDefault();const p=trocea($('#texto').value);$('#texto').value='';p.length?anade(p):chips();$('#texto').focus()};
+$('#chips').onpointerdown=e=>{if(document.activeElement===$('#texto')&&e.pointerType==='mouse')e.preventDefault()};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const T=$('#texto'),abierto=!!T.value,p=T.value.split(/,(?!\d)/),num=(p.pop().match(/^\s*\d+\s+/)||[''])[0];T.value='';
+  anade(trocea([...p,num+b.dataset.n].join(',')));if(abierto)T.focus()};
+
+/* ---------- editar y ajustes ---------- */
+$('#eSeccion').append(...SEC.map(([v,n])=>el('option',{value:v,textContent:n})));
+let ed=null;
+function edita(id){ed=V.it.find(x=>x.id===id);if(!ed)return;$('#eNombre').value=ed.nombre;$('#eNota').value=ed.nota;$('#eSeccion').value=ed.seccion;$('#dEditar').returnValue='';$('#dEditar').showModal()}
+$('#dEditar').onclose=()=>{if($('#dEditar').returnValue!=='ok'||!ed)return;
+  const n=$('#eNombre').value.trim(),o={op:'set',id:ed.id};
+  if(n&&n!==ed.nombre)o.nombre=n;if($('#eNota').value.trim()!==ed.nota)o.nota=$('#eNota').value.trim();
+  if($('#eSeccion').value!==ed.seccion){o.seccion=$('#eSeccion').value;o.nk=clave(n||ed.nombre)}
+  if(Object.keys(o).length>2)haz(o)};
+$('#eBorrar').onclick=()=>{const x=ed;$('#dEditar').close('no');quita(x.id);haz({op:'del',id:x.id});avisa(x.nombre+' eliminado',()=>rehacer([x]))};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close('no')}));
+const enlace=()=>location.origin+location.pathname+'#k='+CL;
+$('#bAjustes').onclick=()=>{$('#aNombre').value=yo;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  $('#aInstalar').textContent=app?'':/iPhone|iPad/.test(navigator.userAgent)?'Para tenerla como app: en Safari, botón Compartir y «Añadir a pantalla de inicio».':'Para tenerla como app: en Chrome, menú ⋮ y «Añadir a pantalla de inicio».';
+  $('#dAjustes').showModal()};
+$('#dAjustes').onclose=()=>{const n=$('#aNombre').value.trim();if(n){yo=n;pon('nombre',yo);pinta()}};
+$('#aCompartir').onclick=async()=>{
+  try{if(navigator.share)return await navigator.share({title:'La compra',url:enlace()})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(enlace());$('#aCompartir').textContent='Enlace copiado'}catch{prompt('Copia el enlace:',enlace())}
+  setTimeout(()=>$('#aCompartir').textContent='Enviar el enlace',2500)};
+
+/* ---------- entrada ---------- */
+const saca=t=>{const m=t.trim().match(/(?:#k=|^)([A-Za-z0-9]{12,64})$/);return m?m[1]:''};
+function puerta(err){
+  $('#app').hidden=true;$('#puerta').hidden=false;$('#pEnl').hidden=!!CL;$('#pNombre').value=yo;
+  $('#pTit').textContent=CL?'¿Quién eres?':'La compra';
+  $('#pTxt').textContent=CL?'Tu nombre sale junto a lo que añades, para saber quién lo ha puesto.':'Pega el enlace de vuestra lista para entrar.';
+  $('#pErr').hidden=!err;$('#pErr').textContent=err||'';
+}
+$('#puerta').onsubmit=e=>{e.preventDefault();
+  const c=CL||saca($('#pClave').value),n=$('#pNombre').value.trim();
+  if(!c)return puerta('Falta el enlace completo de la lista.');
+  if(!n){puerta('Pon tu nombre para entrar.');$('#pNombre').focus();return}
+  yo=n;pon('nombre',yo);entra(c)};
+function entra(c){
+  if(lee('clave','')!==c&&lee('de','')!==c){base={items:[],habituales:[],canal:''};cola=[];pon('base',base);pon('cola',cola)}
+  CL=c;pon('clave',c);pon('de',c);history.replaceState(null,'','#k='+c);
+  $('#puerta').hidden=true;$('#app').hidden=false;pinta();sync();
+}
+function arranca(){const c=saca(location.hash)||CL;CL=c;V=vista();if(c&&yo)entra(c);else puerta()}
+addEventListener('hashchange',()=>{const c=saca(location.hash);if(c&&c!==CL)location.reload()});
+
+const vv=window.visualViewport;
+if(vv){const aj=()=>{const s=document.documentElement;s.style.setProperty('--h',vv.height+'px');s.style.setProperty('--y',vv.offsetTop+'px');document.body.classList.toggle('tecla',innerHeight-vv.height>120)};vv.onresize=vv.onscroll=aj;aj()}
+arranca();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+</script>
+</body>
+</html>
