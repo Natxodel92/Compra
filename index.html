@@ -102,6 +102,13 @@ header{flex-wrap:wrap}
 label.cog{margin:0;font-weight:400;font-size:17px}
 .cog input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--accion)}
 #dDia h4,#dIng h4{margin:18px 0 6px;font-size:15px;color:var(--suave)}
+#dDia .toca{margin-top:0}
+.op .caja{flex:none}
+.op .caja svg{stroke:var(--sobre)}
+.op.puesta .caja{background:var(--accion);border-color:var(--accion)}
+.op.puesta .caja svg{opacity:1}
+.op.puesta small{color:var(--accion)}
+.como{margin:16px 0 20px}
 #iPie{position:sticky;bottom:0;background:var(--papel);padding-top:10px}
 </style>
 </head>
@@ -385,35 +392,35 @@ $('#aCompartir').onclick=async()=>{
 /* ---------- menú de cenas ---------- */
 // nombre | tipo | minutos | ingredientes para 2 (* = suele haber en casa) | cómo se hace
 const PLATOS=`Salmón al horno con espárragos|pescado|25|Salmón:300 g,Espárragos:1 manojo,Patatas:300 g,Limones:1,*Aceite de oliva|Patata en rodajas finas al horno 15 min a 200 °C. Añade espárragos y salmón y hornea 10-12 min más.
-Merluza en salsa verde|pescado|25|Merluza:350 g,Guisantes:100 g,Ajos:2 dientes,Perejil:1 manojo,Caldo de pescado:200 ml,*Harina,*Aceite de oliva|Dora el ajo, añade una cucharada de harina y el caldo. Cuando espese, echa guisantes, perejil y la merluza, 6-8 min.
-Bacalao con tomate|pescado|30|Bacalao:350 g,Tomate triturado:400 g,Cebollas:1,Ajos:2 dientes,Aceitunas:50 g,*Aceite de oliva|Sofríe cebolla y ajo, añade el tomate y deja reducir 15 min. Cuece el bacalao dentro 6-8 min.
+Merluza en salsa verde|pescado|25|Merluza:300 g,Guisantes:100 g,Ajos:2 dientes,Perejil:1 manojo,Caldo de pescado:200 ml,*Harina,*Aceite de oliva|Dora el ajo, añade una cucharada de harina y el caldo. Cuando espese, echa guisantes, perejil y la merluza, 6-8 min.
+Bacalao con tomate|pescado|30|Bacalao:300 g,Tomate triturado:300 g,Cebollas:1,Ajos:2 dientes,Aceitunas:50 g,*Aceite de oliva|Sofríe cebolla y ajo, añade el tomate y deja reducir 15 min. Cuece el bacalao dentro 6-8 min.
 Dorada al horno con verduras|pescado|35|Dorada:2,Calabacín:1,Cebollas:1,Tomates:2,Limones:1,*Aceite de oliva|Hornea la verdura en rodajas 15 min a 200 °C. Pon encima la dorada y hornea 15-18 min.
-Gambas al ajillo con arroz|pescado|20|Gambas:300 g,Arroz:150 g,Ajos:4 dientes,Perejil:1 manojo,*Aceite de oliva|Cuece el arroz. Dora el ajo laminado, saltea las gambas 3 min y mezcla con perejil.
-Wok de sepia y verduras|pescado|20|Sepia:350 g,Pimientos:1,Zanahorias:2,Calabacín:1,*Salsa de soja,*Aceite de oliva|Saltea la sepia en tiras a fuego fuerte y resérvala. Saltea la verdura 5 min, junta todo y añade soja.
+Gambas al ajillo con arroz|pescado|20|Gambas:300 g,Arroz:120 g,Ajos:4 dientes,Perejil:1 manojo,*Aceite de oliva|Cuece el arroz. Dora el ajo laminado, saltea las gambas 3 min y mezcla con perejil.
+Wok de sepia y verduras|pescado|20|Sepia:300 g,Pimientos:1,Zanahorias:2,Calabacín:1,*Salsa de soja,*Aceite de oliva|Saltea la sepia en tiras a fuego fuerte y resérvala. Saltea la verdura 5 min, junta todo y añade soja.
 Ensalada de patata y atún|pescado|25|Patatas:400 g,Atún:2 latas,Huevos:2,Tomates:2,Aceitunas:50 g,*Aceite de oliva,*Vinagre|Cuece la patata en dados 15 min y los huevos 10. Deja templar, mezcla y aliña.
 Lentejas con verduras|legumbre|30|Lentejas cocidas:400 g,Zanahorias:2,Cebollas:1,Pimientos:1,Tomate triturado:200 g,*Pimentón,*Aceite de oliva|Sofríe la verdura picada 10 min, añade pimentón y tomate. Echa las lentejas con un vaso de agua, 10 min.
 Garbanzos con espinacas|legumbre|20|Garbanzos cocidos:400 g,Espinacas:300 g,Ajos:3 dientes,Tomate triturado:200 g,*Comino,*Aceite de oliva|Dora el ajo, añade tomate y comino 5 min. Echa espinacas y garbanzos y cuece 8 min.
-Curry de garbanzos y coco|legumbre|25|Garbanzos cocidos:400 g,Leche de coco:400 ml,Cebollas:1,Espinacas:150 g,Arroz:150 g,*Curry,*Aceite de oliva|Sofríe la cebolla con el curry, añade coco y garbanzos 10 min y las espinacas al final. Sirve con arroz.
+Curry de garbanzos y coco|legumbre|25|Garbanzos cocidos:400 g,Leche de coco:400 ml,Cebollas:1,Espinacas:150 g,Arroz:120 g,*Curry,*Aceite de oliva|Sofríe la cebolla con el curry, añade coco y garbanzos 10 min y las espinacas al final. Sirve con arroz.
 Ensalada de alubias y feta|legumbre|10|Alubias cocidas:400 g,Queso feta:100 g,Tomates:2,Pepino:1,Cebollas:1,*Aceite de oliva,*Vinagre|Escurre las alubias, pica la verdura, desmiga el feta y aliña.
 Hamburguesas de lenteja con ensalada|legumbre|30|Lentejas cocidas:400 g,Huevos:1,Ajos:1 diente,Pan rallado:60 g,Ensalada:1 bolsa,*Comino,*Aceite de oliva|Tritura lentejas, huevo, ajo, pan rallado y comino. Forma hamburguesas y dóralas 4 min por lado.
-Pollo al limón con cuscús|carne|25|Pechuga de pollo:350 g,Cuscús:150 g,Limones:1,Calabacín:1,Ajos:2 dientes,*Aceite de oliva|Dora el pollo en tiras, añade ajo y zumo de limón. Saltea el calabacín y sirve con el cuscús.
-Pollo al horno con boniato|carne|45|Muslos de pollo:4,Boniato:2,Cebollas:1,*Pimentón,*Aceite de oliva|Todo a la bandeja con aceite y pimentón, 40 min a 200 °C. El pollo no debe quedar rosado junto al hueso.
-Wok de pollo y brócoli|carne|20|Pechuga de pollo:350 g,Brócoli:1,Zanahorias:2,Fideos de arroz:150 g,*Salsa de soja,*Aceite de oliva|Dora el pollo, añade la verdura y un chorrito de agua 6 min. Mezcla con los fideos y soja.
-Ternera salteada con pimientos|carne|20|Filetes de ternera:300 g,Pimientos:2,Cebollas:1,Arroz:150 g,*Salsa de soja,*Aceite de oliva|Saltea la ternera en tiras 2 min y resérvala. Haz la verdura 8 min, junta con soja y sirve con arroz.
+Pollo al limón con cuscús|carne|25|Pechuga de pollo:300 g,Cuscús:120 g,Limones:1,Calabacín:1,Ajos:2 dientes,*Aceite de oliva|Dora el pollo en tiras, añade ajo y zumo de limón. Saltea el calabacín y sirve con el cuscús.
+Pollo al horno con boniato|carne|45|Muslos de pollo:2,Boniato:1,Cebollas:1,*Pimentón,*Aceite de oliva|Todo a la bandeja con aceite y pimentón, 40 min a 200 °C. El pollo no debe quedar rosado junto al hueso.
+Wok de pollo y brócoli|carne|20|Pechuga de pollo:300 g,Brócoli:1,Zanahorias:2,Fideos de arroz:120 g,*Salsa de soja,*Aceite de oliva|Dora el pollo, añade la verdura y un chorrito de agua 6 min. Mezcla con los fideos y soja.
+Ternera salteada con pimientos|carne|20|Filetes de ternera:250 g,Pimientos:2,Cebollas:1,Arroz:120 g,*Salsa de soja,*Aceite de oliva|Saltea la ternera en tiras 2 min y resérvala. Haz la verdura 8 min, junta con soja y sirve con arroz.
 Butifarra con alubias|carne|20|Butifarra:2,Alubias cocidas:400 g,Ajos:2 dientes,Perejil:1 manojo,*Aceite de oliva|Haz la butifarra a la plancha 12-15 min. Saltea las alubias con ajo y perejil.
-Tortilla de patatas y ensalada|huevo|40|Huevos:5,Patatas:500 g,Cebollas:1,Ensalada:1 bolsa,*Aceite de oliva|Pocha patata y cebolla 20 min a fuego medio, escurre, mezcla con el huevo y cuaja por los dos lados.
+Tortilla de patatas y ensalada|huevo|40|Huevos:4,Patatas:400 g,Cebollas:1,Ensalada:1 bolsa,*Aceite de oliva|Pocha patata y cebolla 20 min a fuego medio, escurre, mezcla con el huevo y cuaja por los dos lados.
 Revuelto de setas y gambas|huevo|15|Huevos:4,Setas:250 g,Gambas:150 g,Ajos:2 dientes,Pan:1 barra,*Aceite de oliva|Saltea setas y ajo hasta que suelten el agua, añade gambas 2 min y cuaja el huevo.
-Huevos al horno con tomate|huevo|25|Huevos:4,Tomate triturado:400 g,Pimientos:1,Cebollas:1,Pan:1 barra,*Comino,*Aceite de oliva|Sofríe cebolla y pimiento, añade tomate y comino 12 min. Haz huecos, echa los huevos y tapa 6 min.
+Huevos al horno con tomate|huevo|25|Huevos:4,Tomate triturado:300 g,Pimientos:1,Cebollas:1,Pan:1 barra,*Comino,*Aceite de oliva|Sofríe cebolla y pimiento, añade tomate y comino 12 min. Haz huecos, echa los huevos y tapa 6 min.
 Tortilla de calabacín y queso|huevo|20|Huevos:4,Calabacín:1,Queso rallado:60 g,Tomates:2,Pan:1 barra,*Aceite de oliva|Pocha el calabacín en láminas 10 min, mezcla con huevo y queso y cuaja. Acompaña con pan con tomate.
-Crema de calabaza y tostadas de queso|verdura|30|Calabaza:600 g,Puerros:1,Patatas:150 g,Pan:1 barra,Queso de cabra:100 g,*Aceite de oliva|Rehoga el puerro, añade calabaza, patata y agua hasta cubrir. Cuece 20 min y tritura. Sirve con tostadas.
+Crema de calabaza y tostadas de queso|verdura|30|Calabaza:500 g,Puerros:1,Patatas:150 g,Pan:1 barra,Queso de cabra:100 g,*Aceite de oliva|Rehoga el puerro, añade calabaza, patata y agua hasta cubrir. Cuece 20 min y tritura. Sirve con tostadas.
 Berenjenas rellenas de verdura|verdura|45|Berenjena:2,Tomate triturado:200 g,Cebollas:1,Pimientos:1,Queso rallado:80 g,*Aceite de oliva|Asa las berenjenas 25 min a 200 °C. Vacíalas, sofríe la pulpa con la verdura, rellena y gratina con queso.
-Espinacas a la catalana y huevo|verdura|15|Espinacas:400 g,Pasas:30 g,Piñones:30 g,Huevos:2,*Aceite de oliva|Dora piñones y pasas, saltea las espinacas 4 min y corona con un huevo a la plancha.
-Arroz con verduras|verdura|35|Arroz:180 g,Alcachofas:3,Judías verdes:150 g,Pimientos:1,Tomate triturado:100 g,Caldo de verduras:500 ml,*Pimentón,*Aceite de oliva|Sofríe la verdura, añade tomate, pimentón y arroz. Echa el caldo caliente y cuece 18 min sin remover.
-Pasta con brócoli y ajo|verdura|20|Pasta:180 g,Brócoli:1,Ajos:3 dientes,Parmesano:50 g,*Aceite de oliva|Cuece el brócoli con la pasta los últimos 5 min. Dora el ajo, mezcla con un poco de agua de cocción y queso.
-Gnocchi con tomate y mozzarella|capricho|20|Gnocchi:500 g,Tomate triturado:400 g,Mozzarella:1,Albahaca:1 manojo,Ajos:1 diente,*Aceite de oliva|Reduce el tomate con ajo 12 min, mezcla con los gnocchi cocidos, pon la mozzarella y gratina.
+Espinacas a la catalana y huevo|verdura|15|Espinacas:300 g,Pasas:30 g,Piñones:30 g,Huevos:2,*Aceite de oliva|Dora piñones y pasas, saltea las espinacas 4 min y corona con un huevo a la plancha.
+Arroz con verduras|verdura|35|Arroz:160 g,Alcachofas:3,Judías verdes:150 g,Pimientos:1,Tomate triturado:100 g,Caldo de verduras:500 ml,*Pimentón,*Aceite de oliva|Sofríe la verdura, añade tomate, pimentón y arroz. Echa el caldo caliente y cuece 18 min sin remover.
+Pasta con brócoli y ajo|verdura|20|Pasta:160 g,Brócoli:1,Ajos:3 dientes,Parmesano:50 g,*Aceite de oliva|Cuece el brócoli con la pasta los últimos 5 min. Dora el ajo, mezcla con un poco de agua de cocción y queso.
+Gnocchi con tomate y mozzarella|capricho|20|Gnocchi:400 g,Tomate triturado:300 g,Mozzarella:1,Albahaca:1 manojo,Ajos:1 diente,*Aceite de oliva|Reduce el tomate con ajo 12 min, mezcla con los gnocchi cocidos, pon la mozzarella y gratina.
 Pizza casera|capricho|25|Masa de pizza:1,Tomate triturado:150 g,Mozzarella:1,Champiñones:100 g,Jamón york:80 g,*Orégano|Horno a 230 °C. Extiende, cubre y hornea 12-15 min en la parte baja.
 Fajitas de pollo|capricho|25|Pechuga de pollo:300 g,Tortillas de trigo:6,Pimientos:2,Cebollas:1,Aguacate:1,Limones:1,*Comino,*Pimentón,*Aceite de oliva|Saltea el pollo con especias, añade la verdura en tiras 8 min y monta con aguacate y limón.
-Hamburguesas con patatas al horno|capricho|40|Hamburguesas de ternera:2,Pan de hamburguesa:2,Patatas:400 g,Queso en lonchas:2,Lechuga:1,Tomates:1,*Aceite de oliva|Patatas en gajos al horno 35 min a 200 °C. Haz las hamburguesas a la plancha bien hechas y monta.`.split('\n').map(l=>{const[n,tipo,min,ing,como]=l.split('|');
+Hamburguesas con patatas al horno|capricho|40|Hamburguesas de ternera:2,Pan de hamburguesa:2,Patatas:300 g,Queso en lonchas:2,Lechuga:1,Tomates:1,*Aceite de oliva|Patatas en gajos al horno 35 min a 200 °C. Haz las hamburguesas a la plancha bien hechas y monta.`.split('\n').map(l=>{const[n,tipo,min,ing,como]=l.split('|');
   return{n,tipo,min:+min,como,ing:ing.split(',').map(x=>{const[a,c='']=x.replace('*','').split(':'),m=c.match(/^(\d+)\s*(.*)$/);return{n:a,q:m?+m[1]:0,u:m?m[2]:'',casa:x[0]==='*'}})}});
 const PL=new Map(PLATOS.map(p=>[p.n,p]));
 const TIPO={pescado:'pescado',legumbre:'legumbre',carne:'carne',huevo:'huevo',verdura:'verdura',capricho:'capricho'};
@@ -449,6 +456,7 @@ const nomDia=d=>{const h=iso(new Date()),s=d.toLocaleDateString('es',{weekday:'l
 const sub=p=>p.min+' min · '+TIPO[p.tipo];
 const OTRO='<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-3.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15M20 20v-5h-5"/></svg>';
 function pintaMenu(){
+  if($('#dDia').open)pintaReceta();
   const enM=pagina==='menu';
   $('#lista').hidden=enM;$('#menu').hidden=!enM;$('#chips').hidden=enM||!$('#chips').childElementCount;$('#nuevo').hidden=enM;$('#pieMenu').hidden=!enM;
   document.querySelectorAll('#pest button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===pagina)));
@@ -457,7 +465,7 @@ function pintaMenu(){
   $('#mProponer').className=n?'sec':'pri';
   const f=JSON.stringify(xs);if(f===firmaM)return;firmaM=f;
   const M=$('#menu'),y=M.scrollTop;
-  M.replaceChildren(el('p',{className:'intro',textContent:n?'Toca un día para ver la receta o cambiarla.':'Las cenas de los próximos 7 días, para los dos. Pide una propuesta o toca un día para elegir.'}),
+  M.replaceChildren(el('p',{className:'intro',textContent:n?'Toca un día para ver la receta, añadir lo que falte o cambiarla.':'Las cenas de los próximos 7 días, para los dos. Pide una propuesta o toca un día para elegir.'}),
     el('ul',{},...ds.map((d,i)=>{const[k,pl]=xs[i],p=PL.get(pl);
       const t=el('span',{},el('b',{textContent:pl||'Sin plan'}));if(p)t.append(el('small',{textContent:sub(p)}));
       return el('li',{},el('button',{className:'fila'+(pl?'':' hueco'),'data-dia':k,'aria-label':nomDia(d)+': '+(pl||'sin plan')},
@@ -475,9 +483,29 @@ const cant=(x,f=1)=>{if(!x.q)return'';const q=x.u==='g'||x.u==='ml'?Math.round(x
 function abreDia(k){
   diaAb=k;const pl=V.me.get(k)||'',p=PL.get(pl);
   $('#dTit').textContent=nomDia(fecha(k))+(pl?': '+pl:'');
-  $('#dReceta').replaceChildren(...(p?[el('p',{className:'nota',textContent:sub(p)+' · para 2'}),el('ul',{className:'ing',style:'list-style:disc;background:none;overflow:visible'},...p.ing.map(x=>el('div',{style:'display:list-item',textContent:x.n+(x.q?': '+cant(x):'')}))),el('p',{textContent:p.como})]:[]));
+  const f=2;puestos.clear();platoAb=p;
+  $('#dReceta').replaceChildren(...(p?[el('p',{className:'nota',textContent:sub(p)+' · para '+f}),el('h4',{className:'toca',textContent:'Toca lo que falte y pasa a la lista'}),
+    ...[...p.ing].sort((a,b)=>a.casa-b.casa).map(x=>el('button',{type:'button',className:'op','data-ing':clave(x.n)},el('i',{className:'caja',innerHTML:CHECK}),el('span',{},el('b',{textContent:x.n+(x.q?', '+cant(x,f/2):'')}),el('small')))),
+    el('p',{className:'como',textContent:p.como})]:[]));
+  pintaReceta();
   $('#dBusca').value='';opciones();$('#dQuitar').hidden=!pl;$('#dDia').showModal();$('#dDia').scrollTop=0;if(document.activeElement===$('#dBusca'))$('#dBusca').blur();
 }
+// Ingredientes de la cena abierta: un toque lo pasa a la lista y otro lo devuelve a como estaba.
+let platoAb=null;const puestos=new Map();
+function pintaReceta(){
+  if(!platoAb)return;
+  document.querySelectorAll('#dReceta [data-ing]').forEach(b=>{
+    const k=b.dataset.ing,x=platoAb.ing.find(x=>clave(x.n)===k),{pend,hecho}=enLista(k);if(!pend)puestos.delete(k);
+    const t=pend?(puestos.has(k)?'Añadido a la lista':'Ya está en la lista')+(pend.nota?' ('+pend.nota+')':''):hecho?'Comprado hace poco':x.casa?'Suele haber en casa':'';
+    b.classList.toggle('puesta',!!pend);b.setAttribute('aria-pressed',String(!!pend));b.disabled=!!pend&&!puestos.has(k);
+    const s=b.querySelector('small');if(s.textContent!==t)s.textContent=t;
+  });
+}
+$('#dReceta').onclick=e=>{const b=e.target.closest('[data-ing]');if(!b)return;
+  const k=b.dataset.ing,x=platoAb.ing.find(x=>clave(x.n)===k);
+  if(puestos.has(k)){const des=puestos.get(k);puestos.delete(k);haz(...des);return}
+  const{ops,des}=paraLista([{k,n:x.n,sec:seccionDe(x.n),us:x.q?{[x.u.replace(/^dientes$/,'diente')]:x.q}:{}}],2);
+  if(ops.length){puestos.set(k,des);haz(...ops)}};
 function opciones(){
   const t=$('#dBusca').value.trim(),q=norm(t),act=V.me.get(diaAb);
   const xs=PLATOS.filter(p=>p.n!==act&&(!q||(' '+norm(p.n+' '+p.tipo+' '+p.ing.filter(i=>!i.casa).map(i=>i.n).join(' '))).includes(' '+q)));
@@ -489,17 +517,18 @@ $('#dBusca').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur(
 $('#dOps').onclick=e=>{const b=e.target.closest('button');if(b){$('#dDia').close('no');ponPlato(diaAb,b.dataset.p)}};
 $('#dQuitar').onclick=()=>{$('#dDia').close('no');ponPlato(diaAb,'')};
 
+const enLista=k=>{const mis=V.it.filter(x=>clave(x.nombre)===k);
+  return{pend:mis.find(x=>!x.comprado),hecho:mis.find(x=>x.comprado&&Math.floor((Date.now()-new Date(x.cambiado))/864e5)<4)}};
 // Junta los ingredientes de todas las cenas y marca lo que hace falta comprar.
 function junta(){
   const m=new Map();
   for(const d of dias()){const p=PL.get(V.me.get(iso(d)));if(!p)continue;
     for(const x of p.ing){const k=clave(x.n);let g=m.get(k);if(!g)m.set(k,g={k,n:x.n,casa:x.casa,us:{},pl:[]});
       const u=x.u.replace(/^dientes$/,'diente');if(x.q)g.us[u]=(g.us[u]||0)+x.q;g.pl.push(p.n)}}
-  const hace=x=>Math.floor((Date.now()-new Date(x.cambiado))/864e5);
-  return[...m.values()].map(g=>{const mis=V.it.filter(x=>clave(x.nombre)===g.k),pend=mis.find(x=>!x.comprado),hecho=mis.find(x=>x.comprado&&hace(x)<4);
+  return[...m.values()].map(g=>{const{pend,hecho}=enLista(g.k);
     return{...g,sec:seccionDe(g.n),aviso:pend?'Ya está en la lista'+(pend.nota?' ('+pend.nota+')':''):hecho?'Comprado hace poco':'',pend:!!pend,on:!g.casa&&!pend&&!hecho}});
 }
-const nota=g=>{const f=+$('#iPers').value/2;return Object.entries(g.us).map(([u,q])=>u==='diente'||u==='dientes'?(q*f>10?Math.ceil(q*f/10)+' cabezas':'1 cabeza'):u==='manojo'?'1 manojo':cant({u,q},f)).join(' + ')};
+const nota=(g,pers=+$('#iPers').value)=>{const f=pers/2;return Object.entries(g.us).map(([u,q])=>u==='diente'||u==='dientes'?(q*f>10?Math.ceil(q*f/10)+' cabezas':'1 cabeza'):u==='manojo'?'1 manojo':cant({u,q},f)).join(' + ')};
 function pintaIng(){
   const fila=g=>{const c=el('input',{type:'checkbox',checked:g.on,disabled:g.pend});c.onchange=()=>{g.on=c.checked;cuenta()};
     return el('label',{className:'cog'},c,el('span',{},el('b',{textContent:g.n+(nota(g)?', '+nota(g):'')}),el('small',{textContent:g.aviso||(g.casa?'':g.pl.join(' · '))})))};
@@ -508,16 +537,20 @@ function pintaIng(){
   $('#iLista').replaceChildren(...out);cuenta();
 }
 const cuenta=()=>{const n=ings.filter(g=>g.on).length;$('#iOk').textContent=n?'Añadir '+n+' a la lista':'Nada que añadir';$('#iOk').disabled=!n};
-$('#mPasar').onclick=()=>{$('#iPers').value=String(lee('pers',2));ings=junta();pintaIng();$('#dIng').returnValue='';$('#dIng').showModal();$('#dIng').scrollTop=0};
-$('#iPers').onchange=()=>{pon('pers',+$('#iPers').value);pintaIng()};
-$('#dIng').onclose=()=>{if($('#dIng').returnValue!=='ok')return;
+$('#mPasar').onclick=()=>{$('#iPers').value=String(2);ings=junta();pintaIng();$('#dIng').returnValue='';$('#dIng').showModal();$('#dIng').scrollTop=0};
+$('#iPers').onchange=pintaIng;
+function paraLista(gs,pers){
   const ops=[],des=[];
-  for(const g of ings.filter(g=>g.on)){
+  for(const g of gs){
     const mis=V.it.filter(x=>clave(x.nombre)===g.k);if(mis.some(x=>!x.comprado))continue; // alguien lo ha puesto mientras tanto
     const h=mis[0];
-    if(h){quita(h.id);ops.push({op:'set',id:h.id,comprado:false,nota:nota(g),quien:yo});des.push({op:'set',id:h.id,comprado:true,nota:h.nota,quien:h.quien})}
-    else{const id=crypto.randomUUID();ops.push({op:'add',id,nombre:g.n,nota:nota(g),seccion:g.sec,quien:yo});des.push({op:'del',id})}
+    if(h){quita(h.id);ops.push({op:'set',id:h.id,comprado:false,nota:nota(g,pers),quien:yo});des.push({op:'set',id:h.id,comprado:true,nota:h.nota,quien:h.quien})}
+    else{const id=crypto.randomUUID();ops.push({op:'add',id,nombre:g.n,nota:nota(g,pers),seccion:g.sec,quien:yo});des.push({op:'del',id})}
   }
+  return{ops,des};
+}
+$('#dIng').onclose=()=>{if($('#dIng').returnValue!=='ok')return;
+  const{ops,des}=paraLista(ings.filter(g=>g.on),+$('#iPers').value);
   if(!ops.length)return;
   pagina='lista';haz(...ops);avisa(ops.length===1?'1 cosa añadida':ops.length+' cosas añadidas',()=>haz(...des))};
 
