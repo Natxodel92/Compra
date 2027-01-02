@@ -29,10 +29,9 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--accion);outline-offset:-3px}
 #app{position:fixed;left:0;right:0;top:var(--y);height:var(--h);max-width:640px;margin:auto;display:flex;flex-direction:column}
-header{background:var(--toldo);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 8px 10px 20px;display:flex;align-items:center;gap:8px}
+header{background:var(--toldo);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 6px 6px 12px;display:flex;align-items:center;gap:8px}
 h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.15}
 #estado{font-size:14px;opacity:.9}
-header>div{flex:1;min-width:0}
 .ico{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}
 .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .toldo{height:16px;flex:none;background:radial-gradient(circle at 16px 0,var(--toldo) 15.5px,transparent 16px) 0 0/64px 16px repeat-x,radial-gradient(circle at 48px 0,var(--toldo2) 15.5px,transparent 16px) 0 0/64px 16px repeat-x}
@@ -86,42 +85,74 @@ label input,label select{margin-top:5px;font-weight:400}
 #puerta .pri{width:100%}
 @media(prefers-reduced-motion:no-preference){.caja,.caja svg{transition:.15s}#aviso{animation:s .18s ease-out}@keyframes s{from{transform:translateY(8px);opacity:0}}}
 header{flex-wrap:wrap}
-#pest{flex:0 0 100%;display:flex;gap:4px;padding:0 12px 0 0;margin-left:-4px}
-#pest button{flex:1;min-height:44px;border-radius:12px;font-weight:700;color:#fff}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pest{flex:1;display:flex;gap:4px;padding:4px;border-radius:16px;background:#0003}
+#pest button{flex:1;min-height:44px;border-radius:12px;font-size:18px;font-weight:750;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
 #pest [aria-selected=true]{background:#fff;color:#14523A}
+#cuantas{min-width:26px;padding:1px 7px;border-radius:13px;font-size:15px;background:#fff3}
+[aria-selected=true] #cuantas{background:#1B6B4C;color:#fff}
+#estado{flex:0 0 100%;padding:2px 8px 0}
 #menu{display:flex;flex-direction:column;gap:12px;padding:10px 12px 14px}
-.idea{--t:150;flex:1 0 116px;max-height:210px;display:flex;border-radius:20px;background:hsl(var(--t) 48% 88%);color:hsl(var(--t) 45% 15%)}
-.pescado{--t:205}.marisco{--t:182}.ave{--t:40}.carne{--t:8}.legumbre{--t:28}.verdura{--t:110}.huevo{--t:50}.pasta{--t:265}.capricho{--t:330}
+.idea{flex:1 0 116px;max-height:230px;display:flex;border-radius:20px;background:hsl(var(--t) 62% 87%);color:hsl(var(--t) 50% 14%)}
 .ver{flex:1;min-width:0;display:flex;align-items:center;gap:16px;text-align:left;padding:14px 0 14px 18px;border-radius:20px}
-.ver i{flex:none;font-style:normal;font-size:54px;line-height:1}
+.ver i{flex:none;font-style:normal;font-size:58px;line-height:1}
 .ver span{min-width:0;overflow-wrap:break-word}
 .ver b{display:block;font-size:21px;font-weight:750;line-height:1.2;letter-spacing:-.01em}
 .ver small{display:block;font-size:16px;margin-top:6px;opacity:.85}
-.idea .ico{height:auto;width:56px}
-@media(max-height:680px){#menu{gap:8px;padding:6px 10px 8px}.idea{flex-basis:92px}.ver{gap:12px;padding:8px 0 8px 14px}.ver i{font-size:42px}.ver b{font-size:18px}.ver small{font-size:15px;margin-top:3px}}
-@media(prefers-color-scheme:dark){.idea{background:hsl(var(--t) 28% 20%);color:hsl(var(--t) 40% 92%)}}
+#menu>*,#dCab,.grupo{--t:150}
+#menu .pescado,#dCab.pescado{--t:212}#menu .marisco,#dCab.marisco{--t:176}#menu .ave,#dCab.ave{--t:32}#menu .carne,#dCab.carne{--t:5}#menu .huevo,#dCab.huevo{--t:50}#menu .verdura,#dCab.verdura{--t:110}#menu .legumbre,#dCab.legumbre{--t:266}#menu .pasta,#dCab.pasta{--t:298}#menu .capricho,#dCab.capricho{--t:338}
+.idea .ico{height:auto;width:64px}
+.idea .ico svg{box-sizing:content-box;width:22px;height:22px;padding:11px;border-radius:50%;background:#ffffffa6}
+.idea .ico:active svg{transform:rotate(90deg)}
+.grupo h2{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--tinta);margin:14px 6px 6px}
+.grupo h2 i{font-style:normal;font-size:20px}
+.grupo ul{background:hsl(var(--t) 55% 92%)}
+.grupo li{border-color:hsl(var(--t) 30% 82%)}
+.grupo small,.grupo .mas{color:hsl(var(--t) 25% 32%)}
+.grupo .caja{border-color:hsl(var(--t) 35% 42%);background:#fff9}
+#dPlato{padding-top:0;max-height:94dvh}
+#dCab{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:14px;margin:0 -20px;padding:16px 8px 16px 20px;background:hsl(var(--t) 62% 87%);color:hsl(var(--t) 50% 14%)}
+#dCab>div{flex:1;min-width:0}
+#dCab h3{margin:0 0 2px;font-size:21px;line-height:1.2}
+#dSub{font-size:16px;opacity:.85}
+#dIco{font-style:normal;font-size:46px;line-height:1}
+#dPlato h4{margin:20px 0 6px;font-size:17px}
+#dPlato h4+.op{border-top:0}
+.op em{flex:none;font-style:normal;color:var(--suave);font-variant-numeric:tabular-nums}
+.mete{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--accion);color:var(--accion)}
+.mete svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+.op .mete svg:last-child,.op.puesta .cruz{display:none}
+.op.puesta .mete svg:last-child{display:block}
+.op.puesta .mete{background:var(--accion);color:var(--sobre)}
+summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-top:1px solid var(--linea);list-style:none;cursor:pointer;color:var(--suave)}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1;min-width:0}
+summary small{display:block;font-size:14px}
+summary svg{display:block;width:24px;height:24px;margin:0 5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+details[open] summary svg{transform:rotate(180deg)}
+details[open] summary small{display:none}
+#dTodo{width:100%;margin-top:12px}
+.como{list-style:none;counter-reset:p;margin:0 0 4px;padding:0}
+#dPlato .como li{counter-increment:p;display:flex;gap:12px;border:0;padding:7px 0;line-height:1.45}
+.como li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--chip);font-size:15px;font-weight:700;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){.idea,.op,.fila{transition:transform .12s}.idea:has(.ver:active),.op:active{transform:scale(.98)}.idea .ico svg{transition:transform .2s}}
 #pieMenu{display:flex;gap:10px;padding:0 12px}
 #pieMenu .pri{flex:1}
 .op{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border-top:1px solid var(--linea);text-align:left}
 .op span{flex:1;min-width:0;overflow-wrap:anywhere}
 .op small{display:block;color:var(--suave);font-size:14px}
-#dPlato h4{margin:18px 0 6px;font-size:15px;color:var(--suave)}
-#dPlato .toca{margin-top:0}
-.op .caja{flex:none}
-.op .caja svg{stroke:var(--sobre)}
-.op.puesta .caja{background:var(--accion);border-color:var(--accion)}
-.op.puesta .caja svg{opacity:1}
 .op.puesta small{color:var(--accion)}
-#dTodo{width:100%;margin-top:10px}
-.como{margin:0 0 20px;line-height:1.5}
+@media(prefers-color-scheme:dark){.idea,#dCab{background:hsl(var(--t) 32% 21%);color:hsl(var(--t) 40% 92%)}.idea .ico svg{background:#ffffff24}.grupo ul{background:hsl(var(--t) 22% 16%)}.grupo li{border-color:hsl(var(--t) 18% 25%)}.grupo small,.grupo .mas{color:hsl(var(--t) 20% 72%)}.grupo .caja{border-color:hsl(var(--t) 30% 62%);background:none}}
+@media(max-height:680px){#menu{gap:8px;padding:6px 10px 8px}.idea{flex-basis:92px}.ver{gap:12px;padding:8px 0 8px 14px}.ver i{font-size:42px}.ver b{font-size:18px}.ver small{font-size:15px;margin-top:3px}}
 </style>
 </head>
 <body>
 <div id="app" hidden>
   <header>
-    <div><h1>La compra</h1><div id="estado" role="status"></div></div>
+    <h1 class="oculto">La compra</h1>
+    <div id="pest" role="tablist"><button role="tab" data-v="lista" aria-selected="true">Lista<span id="cuantas"></span></button><button role="tab" data-v="menu" aria-selected="false">Ideas</button></div>
     <button class="ico" id="bAjustes" aria-label="Compartir y ajustes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M19 8v6M16 11h6"/></svg></button>
-    <div id="pest" role="tablist"><button role="tab" data-v="lista" aria-selected="true">Lista</button><button role="tab" data-v="menu" aria-selected="false">Ideas</button></div>
+    <div id="estado" role="status" hidden></div>
   </header>
   <div class="toldo"></div>
   <main id="lista"></main>
@@ -166,9 +197,8 @@ header{flex-wrap:wrap}
 </form></dialog>
 
 <dialog id="dPlato"><form method="dialog">
-  <h3 id="dTit"></h3>
+  <div id="dCab"><i id="dIco" aria-hidden="true"></i><div><h3 id="dTit"></h3><span id="dSub"></span></div><button class="ico" value="no" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="dReceta"></div>
-  <div class="acc"><button class="sec" value="no" style="flex:1">Cerrar</button></div>
 </form></dialog>
 
 <script>
@@ -186,6 +216,7 @@ bebidas:'Agua,Agua con gas,Cerveza,Vino,Vino blanco,Cava,Coca cola,Refrescos,Zum
 congelados:'Congelados,Helado,Pizza,Croquetas,Guisantes,Edamame,Gelat',
 casa:'Papel higiénico,Papel de cocina,Papel de horno,Papel de aluminio,Film,Servilletas,Detergente,Suavizante,Lavavajillas,Pastillas lavavajillas,Lejía,Limpiacristales,Friegasuelos,Limpiador,Fregona,Escoba,Estropajos,Bayetas,Bolsas de basura,Pilas,Bombillas,Velas,Insecticida,Ambientador,Comida gato,Comida perro,Pienso,Arena gato,Paper de vàter,Paper de cuina,Lleixiu,Detergent,Bosses d\'escombraries',
 farmacia:'Champú,Acondicionador,Gel de ducha,Jabón,Pasta de dientes,Cepillo de dientes,Hilo dental,Enjuague bucal,Desodorante,Crema,Crema solar,Crema de manos,Cuchillas,Espuma de afeitar,Compresas,Tampones,Pañuelos,Pañales,Toallitas,Algodón,Bastoncillos,Tiritas,Paracetamol,Ibuprofeno,Alcohol,Suero,Vitaminas,Xampú,Sabó,Pasta de dents'};
+const SICO={fruta:['🍎',110],carne:['🥩',5],nevera:['🧀',48],pan:['🥖',30],despensa:['🥫',270],bebidas:['🥤',338],congelados:['🧊',205],casa:['🧽',175],farmacia:['🧴',300],otros:['🛒',150]};
 const INI=['Leche','Huevos','Pan','Plátanos','Tomates','Agua','Café','Papel higiénico'];
 const sing=w=>w.length<4?w:/ces$/.test(w)?w.slice(0,-3)+'z':/[lrnzj]es$/.test(w)?w.slice(0,-2):/s$/.test(w)?w.slice(0,-1):w;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').map(sing).join(' ');
@@ -326,7 +357,7 @@ function pinta(){
   V=vista();if($('#app').hidden)return;
   const L=$('#lista'),y=L.scrollTop,foco=document.activeElement&&document.activeElement.dataset?{...document.activeElement.dataset}:{};
   const pend=V.it.filter(x=>!x.comprado||recien.has(x.id)),hechos=V.it.filter(x=>x.comprado&&!recien.has(x.id)).sort((a,b)=>a.cambiado<b.cambiado?1:-1),out=[];
-  for(const[id,n]of SEC){const xs=pend.filter(x=>x.seccion===id||id==='otros'&&!SEC.some(s=>s[0]===x.seccion));if(xs.length)out.push(el('h2',{textContent:n}),el('ul',{},...xs.map(fila)))}
+  for(const[id,n]of SEC){const xs=pend.filter(x=>x.seccion===id||id==='otros'&&!SEC.some(s=>s[0]===x.seccion));if(xs.length){const g=el('section',{className:'grupo'},el('h2',{},el('i',{'aria-hidden':'true',textContent:SICO[id][0]}),n),el('ul',{},...xs.map(fila)));g.style.setProperty('--t',SICO[id][1]);out.push(g)}}
   if(!pend.length)out.push(el('div',{className:'vacio'},el('strong',{textContent:hechos.length?'Todo comprado':'No falta nada'}),'Escribe abajo lo que haga falta. Puedes poner varias cosas separadas por comas.'));
   if(hechos.length){
     out.push(el('div',{className:'hechos'},el('button',{id:'bVer','data-foco':'ver','aria-expanded':String(verHechos),textContent:(verHechos?'Ocultar':'Ver')+' comprado ('+hechos.length+')'}),verHechos?el('button',{id:'bVaciar',className:'vaciar',textContent:'Vaciar'}):''));
@@ -337,7 +368,8 @@ function pinta(){
   if(firma!==ultima){ultima=firma;L.replaceChildren(...out);L.scrollTop=y;
   const q=foco.id?`[data-id="${foco.id}"]`:foco.ed?`[data-ed="${foco.ed}"]`:foco.foco?`[data-foco="${foco.foco}"]`:'';if(q){const e=L.querySelector(q);if(e)e.focus({preventScroll:true})}}
   const n=V.it.filter(x=>!x.comprado).length;
-  $('#estado').textContent=!conectado?(cola.length?'Sin conexión, se enviará al volver':'Sin conexión'):n?(n===1?'Falta 1 cosa':'Faltan '+n+' cosas'):'Lista al día';
+  const E=$('#estado'),msg=conectado?'':cola.length?'Sin conexión, se enviará al volver':'Sin conexión';E.hidden=!msg;if(E.textContent!==msg)E.textContent=msg;
+  const C=$('#cuantas');C.hidden=!n;C.textContent=n;C.setAttribute('aria-label',n===1?'falta 1 cosa':'faltan '+n+' cosas');
   chips();pintaMenu();
 }
 function chips(){
@@ -593,15 +625,19 @@ const cant=x=>{if(!x.q)return'';return x.u?x.q+' '+(x.q>1&&/^(manojo|diente|bols
 const nota=x=>/^dientes?$/.test(x.u)?'1 cabeza':cant(x);
 
 /* Ficha del plato: un toque pasa un ingrediente a la lista y otro lo devuelve a como estaba. */
+const CRUZ='<svg class="cruz" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',BAJA='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 let platoAb=null;const puestos=new Map();
 const enLista=k=>{const mis=V.it.filter(x=>clave(x.nombre)===k);
   return{pend:mis.find(x=>!x.comprado),hecho:mis.find(x=>x.comprado&&Math.floor((Date.now()-new Date(x.cambiado))/864e5)<4)}};
 function abrePlato(k){
   const pl=V.me.get(k),p=PL.get(pl);if(!p)return;platoAb=p;puestos.clear();
   $('#dTit').textContent=pl;
-  $('#dReceta').replaceChildren(el('p',{className:'nota',textContent:sub(p)+' · para 2'}),el('h4',{className:'toca',textContent:'Toca lo que falte y pasa a la lista'}),
-    ...[...p.ing].sort((a,b)=>a.casa-b.casa).map(x=>el('button',{type:'button',className:'op','data-ing':clave(x.n)},el('i',{className:'caja',innerHTML:CHECK}),el('span',{},el('b',{textContent:x.n+(x.q?', '+cant(x):'')}),el('small')))),
-    el('button',{type:'button',className:'sec',id:'dTodo'}),el('h4',{textContent:'Cómo se hace'}),el('p',{className:'como',textContent:p.como}));
+  $('#dCab').className=p.tipo;$('#dIco').textContent=icono(pl);$('#dSub').textContent=sub(p);
+  const ing=x=>el('button',{type:'button',className:'op','data-ing':clave(x.n)},el('span',{},el('b',{textContent:x.n}),el('small')),el('em',{textContent:cant(x)}),el('i',{className:'mete',innerHTML:CRUZ+CHECK})),casa=p.ing.filter(x=>x.casa);
+  $('#dReceta').replaceChildren(el('h4',{textContent:'Ingredientes para 2'}),...p.ing.filter(x=>!x.casa).map(ing),
+    casa.length?el('details',{},el('summary',{},el('span',{},'Suele haber en casa',el('small',{textContent:casa.map(x=>x.n).join(', ')})),el('i',{innerHTML:BAJA})),...casa.map(ing)):'',
+    el('button',{type:'button',className:'pri',id:'dTodo'}),el('h4',{textContent:'Cómo se hace'}),
+    el('ol',{className:'como'},...p.como.split(/\. (?=[A-ZÁÉÍÓÚÑ])/).map(t=>el('li',{textContent:t.replace(/\.$/,'')+'.'}))));
   pintaReceta();$('#dPlato').showModal();$('#dPlato').scrollTop=0;
 }
 const faltan=()=>platoAb.ing.filter(x=>{const{pend,hecho}=enLista(clave(x.n));return!x.casa&&!pend&&!hecho});
@@ -609,11 +645,11 @@ function pintaReceta(){
   if(!platoAb)return;
   document.querySelectorAll('#dReceta [data-ing]').forEach(b=>{
     const k=b.dataset.ing,x=platoAb.ing.find(x=>clave(x.n)===k),{pend,hecho}=enLista(k);if(!pend)puestos.delete(k);
-    const t=pend?(puestos.has(k)?'Añadido a la lista':'Ya está en la lista')+(pend.nota?' ('+pend.nota+')':''):hecho?'Comprado hace poco':x.casa?'Suele haber en casa':'';
+    const t=pend?'En la lista'+(pend.nota&&pend.nota!==cant(x)?': '+pend.nota:''):hecho?'Comprado hace poco':'';
     b.classList.toggle('puesta',!!pend);b.setAttribute('aria-pressed',String(!!pend));b.disabled=!!pend&&!puestos.has(k);
     const s=b.querySelector('small');if(s.textContent!==t)s.textContent=t;
   });
-  const n=faltan().length;$('#dTodo').hidden=n<2;$('#dTodo').textContent='Añadir los '+n+' que faltan';
+  const n=faltan().length;$('#dTodo').hidden=n<2;$('#dTodo').textContent='Añadir los '+n+' a la lista';
 }
 function aLaLista(xs){
   const ops=[];
@@ -624,7 +660,7 @@ function aLaLista(xs){
 }
 $('#dReceta').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='dTodo')return aLaLista(faltan());
-  const k=b.dataset.ing;
+  const k=b.dataset.ing;if(!k)return;
   if(puestos.has(k)){const des=puestos.get(k);puestos.delete(k);haz(des)}else aLaLista(platoAb.ing.filter(x=>clave(x.n)===k))};
 
 /* ---------- entrada ---------- */
